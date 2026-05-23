@@ -1,0 +1,14 @@
+.custom-cursor-trail {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  background: radial-gradient(circle, #ffffff 0%, #c0c0c0 100%);
+  box-shadow: 0 0 5px #c0c0c0, 0 0 10px #ffffff;
+  transform-origin: center;
+  transition: opacity 0.15s linear, transform 0.15s linear;
+  margin-top: -3px;
+  margin-left: -3px;
+}

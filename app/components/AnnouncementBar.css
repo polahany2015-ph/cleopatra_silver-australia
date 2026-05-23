@@ -1,0 +1,45 @@
+.announcement-bar {
+  background: linear-gradient(90deg, #d4af37, #aa7c11);
+  color: #000;
+  text-align: center;
+  padding: 0.6rem 2rem;
+  font-family: var(--font-cinzel), serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  position: relative;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.announcement-text {
+  transition: opacity 0.5s ease;
+}
+
+.announcement-text.fade-in {
+  opacity: 1;
+}
+
+.announcement-text.fade-out {
+  opacity: 0;
+}
+
+.announcement-close {
+  position: absolute;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: #000;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.announcement-close:hover {
+  opacity: 1;
+}

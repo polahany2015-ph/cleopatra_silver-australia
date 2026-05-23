@@ -1,0 +1,474 @@
+.checkout-container {
+  padding: 6rem 2rem 4rem 2rem;
+}
+
+.checkout-header-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 4rem;
+}
+
+.checkout-title {
+  text-align: center;
+  font-size: 2.5rem;
+  letter-spacing: 0.15em;
+  color: #E8DCC3;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.checkout-form {
+  padding: 3rem;
+  background: linear-gradient(180deg, rgba(20,20,20,0.9) 0%, rgba(10,10,10,1) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  position: relative;
+  border-radius: 4px;
+}
+
+.checkout-form::before {
+  content: '';
+  position: absolute;
+  top: 5px; left: 5px; right: 5px; bottom: 5px;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  pointer-events: none;
+}
+
+.form-section {
+  margin-bottom: 3rem;
+}
+
+.form-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  color: #d4af37;
+  letter-spacing: 0.1em;
+}
+
+.shipping-badge {
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px dashed rgba(212, 175, 55, 0.4);
+  padding: 0.8rem;
+  text-align: center;
+  color: #E8DCC3;
+  font-family: var(--font-cinzel), serif;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+}
+
+.form-section input, .custom-select {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #E8DCC3;
+  padding: 1rem;
+  font-family: var(--font-montserrat), sans-serif;
+  margin-bottom: 1.2rem;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-section input:focus, .custom-select:focus {
+  border-color: #d4af37;
+  box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.1);
+}
+
+.custom-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23d4af37%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem top 50%;
+  background-size: 0.65rem auto;
+}
+
+.form-row {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.form-row input, .form-row select {
+  flex: 1;
+}
+
+/* VISA CARD VISUAL */
+.payment-card-visual {
+  width: 100%;
+  max-width: 400px;
+  height: 220px;
+  background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.9) 100%), url('/visa-bg.jpg') center/cover no-repeat;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 0 auto 2rem auto;
+  position: relative;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 0 0 20px rgba(212, 175, 55, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.payment-card-visual::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(212,175,55,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.card-chip {
+  width: 45px;
+  height: 35px;
+  background: linear-gradient(135deg, #e0c377 0%, #aa7c11 100%);
+  border-radius: 4px;
+  border: 1px solid #7c5c0d;
+}
+
+.card-logo {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: #d4af37;
+  font-family: var(--font-cinzel), serif;
+  font-weight: bold;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-number-display {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.6rem;
+  letter-spacing: 0.1em;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  margin-top: 1rem;
+}
+
+.card-details-display {
+  display: flex;
+  justify-content: space-between;
+  color: #fff;
+}
+
+.card-details-display span {
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+  display: block;
+}
+
+.card-details-display p {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.9rem;
+  margin: 0;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+}
+
+.submit-btn {
+  width: 100%;
+  font-size: 1.1rem;
+  padding: 1.2rem;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
+  border: 1px solid #ffd700;
+  color: #000;
+  text-shadow: none;
+  font-weight: bold;
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  background: linear-gradient(135deg, #666 0%, #444 100%);
+  border-color: #555;
+  color: #ccc;
+}
+
+.checkout-summary {
+  position: sticky;
+  top: 100px;
+  background: linear-gradient(180deg, #111 0%, #050505 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 2.5rem;
+}
+
+.checkout-summary::before {
+  content: '';
+  position: absolute;
+  top: 5px; left: 5px; right: 5px; bottom: 5px;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  pointer-events: none;
+}
+
+.checkout-summary h2 {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  color: #E8DCC3;
+  text-align: center;
+  letter-spacing: 0.1em;
+}
+
+.total-display {
+  font-size: 1.3rem;
+  color: #c0c0c0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total-display span {
+  color: #d4af37;
+  font-size: 1.6rem;
+}
+
+.summary-divider {
+  height: 1px;
+  background-color: rgba(212, 175, 55, 0.2);
+  margin: 1.5rem 0;
+}
+
+.trust-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.trust-badges p {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #a0a0a0;
+  font-size: 0.95rem;
+}
+
+.shield-icon {
+  color: #d4af37;
+}
+
+@media (max-width: 900px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+/* PAYMENT METHOD SELECTOR */
+.payment-selector {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.payment-tab-btn {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #E8DCC3;
+  padding: 0.8rem 0.4rem;
+  font-family: var(--font-cinzel), serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  letter-spacing: 0.05em;
+}
+
+.payment-tab-btn:hover {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.05);
+  transform: translateY(-2px);
+}
+
+.payment-tab-btn.active {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: #d4af37;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+  color: #d4af37;
+}
+
+.payment-tab-icon {
+  font-size: 1.2rem;
+}
+
+/* PAYPAL / AFTERPAY / ZIP / EXPRESS STYLING */
+.alternative-payment-view {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  padding: 2rem;
+  border-radius: 6px;
+  text-align: center;
+  margin-bottom: 2rem;
+  animation: fadeIn 0.4s ease;
+}
+
+.alternative-payment-view h3 {
+  font-family: var(--font-cinzel), serif;
+  color: #fff;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+}
+
+.alternative-payment-view p {
+  color: #E8DCC3;
+  opacity: 0.8;
+  font-size: 0.9rem;
+  margin-bottom: 1.8rem;
+  line-height: 1.5;
+}
+
+/* PayPal Button Sim */
+.paypal-sim-btn {
+  background: #FFC439;
+  border: 1px solid #E2B22E;
+  color: #111;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: bold;
+  padding: 1rem 2rem;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 320px;
+  transition: all 0.2s;
+}
+.paypal-sim-btn:hover {
+  background: #F2BA2D;
+  box-shadow: 0 4px 15px rgba(255, 196, 57, 0.35);
+}
+
+/* Afterpay Button Sim */
+.afterpay-sim-btn {
+  background: #B6F4E2;
+  border: 1px solid #9BE4CF;
+  color: #000;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  padding: 1rem 2rem;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 320px;
+  transition: all 0.2s;
+}
+.afterpay-sim-btn:hover {
+  background: #A0ECD6;
+  box-shadow: 0 4px 15px rgba(182, 244, 226, 0.45);
+}
+
+/* Zip Button Sim */
+.zip-sim-btn {
+  background: #1C2B39;
+  border: 1px solid #d4af37;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 320px;
+  transition: all 0.2s;
+}
+.zip-sim-btn:hover {
+  background: #25394C;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+}
+
+/* Express Buttons Sim */
+.express-pay-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+.apple-pay-sim-btn {
+  background: #000;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+  padding: 0.9rem 2rem;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background 0.2s;
+}
+.apple-pay-sim-btn:hover {
+  background: #111;
+  box-shadow: 0 4px 12px rgba(255,255,255,0.1);
+}
+.google-pay-sim-btn {
+  background: #fff;
+  border: 1px solid #ddd;
+  color: #000;
+  font-family: "Product Sans", "Google Sans", sans-serif;
+  font-weight: 500;
+  padding: 0.9rem 2rem;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background 0.2s;
+}
+.google-pay-sim-btn:hover {
+  background: #f5f5f5;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 600px) {
+  .payment-selector {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

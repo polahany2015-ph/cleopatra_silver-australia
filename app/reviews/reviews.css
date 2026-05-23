@@ -1,0 +1,247 @@
+.reviews-page {
+  padding-top: 4rem;
+  padding-bottom: 3rem;
+  min-height: 80vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.decorative-figure-wrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 600px;
+  height: 900px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+  mix-blend-mode: lighten;
+}
+
+.reviews-pharaoh-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  -webkit-mask-image: radial-gradient(ellipse at 80% 40%, black 40%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 80% 40%, black 40%, transparent 75%);
+  filter: brightness(1.1) contrast(1.1);
+  animation: pharaohFloat 12s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes pharaohFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-20px) rotate(1deg) scale(1.02); }
+}
+
+.reviews-header {
+  position: relative;
+  z-index: 1;
+}
+
+.reviews-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.text-center { text-align: center; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+.reviews-subtitle {
+  color: #c0c0c0;
+  font-family: var(--font-cinzel), serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+}
+
+.google-review-badge {
+  background: rgba(10, 10, 10, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 400px;
+  margin: 0 auto 4rem auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+}
+
+.gr-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.gr-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+.gr-stars {
+  display: flex;
+  gap: 4px;
+}
+
+.gr-text {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.gr-leave-btn {
+  background: transparent;
+  border: 1px solid #d4af37;
+  color: #d4af37;
+  padding: 0.6rem 2rem;
+  border-radius: 20px;
+  font-family: var(--font-cinzel), serif;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.gr-leave-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  justify-items: center;
+}
+
+@media (max-width: 900px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.review-card {
+  background: rgba(15, 15, 15, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+.rc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.rc-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.rc-avatar {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #d4af37, #8a6c1c);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-weight: bold;
+  font-family: var(--font-cinzel), serif;
+  font-size: 1.2rem;
+}
+
+.rc-user-info h4 {
+  color: #E8DCC3;
+  font-size: 1rem;
+  margin: 0 0 0.2rem 0;
+}
+
+.rc-date {
+  color: #777;
+  font-size: 0.75rem;
+}
+
+.rc-stars-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 1rem;
+}
+
+.rc-verified {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #4285F4;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.7rem;
+  margin-left: 1rem;
+  font-weight: 500;
+}
+
+.rc-text {
+  color: #ddd;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ======== Beautiful Smoke Effect ======== */
+.smoke-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1; /* float exactly behind text but over background */
+  overflow: hidden;
+}
+
+.smoke-plume {
+  position: absolute;
+  right: -5%; /* Start from the right edge near the guard */
+  width: var(--size);
+  height: var(--size);
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(200, 200, 200, 0.06) 40%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  filter: blur(35px);
+  animation: driftSmoke var(--duration) ease-in-out var(--delay) infinite;
+}
+
+@keyframes driftSmoke {
+  0% {
+    transform: translate(10vw, var(--startY)) scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-80vw, var(--endY)) scale(2.5) rotate(45deg);
+    opacity: 0;
+  }
+}

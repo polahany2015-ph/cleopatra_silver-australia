@@ -1,0 +1,14 @@
+.shipping-page { padding: 4rem 2rem 6rem; max-width: 900px; margin: 0 auto; }
+.shipping-header { text-align: center; margin-bottom: 3.5rem; }
+.shipping-wings { width: 160px; opacity: 0.45; display: block; margin: 0 auto 1rem; }
+.shipping-header h1 { font-size: clamp(1.75rem, 4vw, 3rem); letter-spacing: 0.25em; margin: 0; }
+.shipping-header p { color: var(--color-sand); opacity: 0.7; margin-top: 1rem; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.9rem; }
+.shipping-section { margin-bottom: 3rem; border-bottom: 1px solid rgba(212,175,55,0.1); padding-bottom: 2.5rem; }
+.shipping-section h2 { font-size: 1.3rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+.shipping-section p { color: var(--color-sand); opacity: 0.8; line-height: 1.8; font-size: 0.95rem; margin-bottom: 0.75rem; }
+.shipping-section a { color: var(--color-gold); text-decoration: none; }
+.shipping-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+.shipping-table th, .shipping-table td { padding: 0.85rem 1rem; text-align: left; border-bottom: 1px solid rgba(212,175,55,0.1); font-size: 0.9rem; }
+.shipping-table th { font-family: var(--font-cinzel), serif; color: var(--color-gold); font-weight: 400; letter-spacing: 0.08em; background: rgba(10,31,68,0.4); }
+.shipping-table td { color: var(--color-sand); opacity: 0.85; }
+.shipping-table tr:hover td { background: rgba(212,175,55,0.04); }
