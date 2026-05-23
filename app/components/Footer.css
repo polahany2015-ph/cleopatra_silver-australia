@@ -183,3 +183,23 @@
 .legal-abn {
   margin-top: 0.5rem;
 }
+
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+  .footer-links {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .cartouches-row {
+    padding: 0 1rem 1rem 1rem;
+    flex-wrap: wrap;
+  }
+  .footer-center-art {
+    order: -1;
+  }
+}
