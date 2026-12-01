@@ -50,9 +50,10 @@
 
 /* Breadcrumb */
 .product-breadcrumb {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   color: var(--color-sand);
   opacity: 0.65;
   font-family: var(--font-cinzel), serif;
@@ -60,7 +61,7 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
   transition: opacity 0.2s ease, color 0.2s ease;
 }
 
@@ -222,19 +223,20 @@
 
 .product-price-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.75rem 1.5rem;
 }
 
 .product-title {
-  font-size: 3rem;
+  font-size: clamp(1.75rem, 4.5vw, 3rem);
   margin: 0;
-  line-height: 1.1;
+  line-height: 1.15;
   text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
 }
 
 .product-price {
-  font-size: 2rem;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
   color: var(--color-sand);
   font-family: var(--font-montserrat), sans-serif;
   margin: 0;
@@ -364,6 +366,15 @@ details[open] summary::after {
   line-height: 1.6;
 }
 
+.suggested-products-slider {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  justify-content: center;
+  -webkit-overflow-scrolling: touch;
+}
+
 @media (max-width: 900px) {
   .product-grid {
     grid-template-columns: 1fr;
@@ -374,5 +385,36 @@ details[open] summary::after {
     border-left: none;
     border-top: 1px solid rgba(212, 175, 55, 0.15);
     padding-top: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-page-container {
+    padding: 2rem 1rem;
+  }
+  .product-grid {
+    gap: 2rem;
+  }
+  .product-info-segment {
+    padding-top: 2rem;
+    gap: 1.2rem;
+  }
+  .thumbnail-btn {
+    width: 64px;
+    height: 64px;
+  }
+  .cart-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    margin: 1.25rem 0;
+  }
+  .quantity-selector {
+    justify-content: center;
+  }
+  .suggested-products-slider {
+    justify-content: flex-start;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
   }
 }

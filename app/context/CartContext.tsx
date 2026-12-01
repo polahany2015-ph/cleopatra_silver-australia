@@ -10,6 +10,14 @@ export type CartItem = {
   quantity: number;
 };
 
+export type Order = {
+  ref: string;
+  total: number;
+  date: string;
+  items: { name: string; quantity: number }[];
+  paymentMethod: string;
+};
+
 type CartContextType = {
   cart: CartItem[];
   addToCart: (item: CartItem) => void;
@@ -20,8 +28,8 @@ type CartContextType = {
   cartTotal: number;
   toastMessage: string | null;
   showToast: (msg: string) => void;
-  lastOrder: any | null;
-  setLastOrder: (order: any) => void;
+  lastOrder: Order | null;
+  setLastOrder: (order: Order) => void;
 };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -29,13 +37,14 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [lastOrder, setLastOrder] = useState<any | null>(null);
+  const [lastOrder, setLastOrder] = useState<Order | null>(null);
 
   // Load from localStorage on mount
   useEffect(() => {
     const savedCart = localStorage.getItem("cleopatra_cart");
     if (savedCart) {
       try {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setCart(JSON.parse(savedCart));
       } catch (e) {
         console.error("Failed to parse cart", e);
@@ -93,15 +102,18 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
       {toastMessage && (
         <div style={{
           position: 'fixed',
-          top: '20px',
-          right: '20px',
+          top: '76px',
+          right: '16px',
+          maxWidth: 'calc(100vw - 32px)',
           backgroundColor: '#050f24',
           color: '#d4af37',
-          padding: '1rem 2rem',
+          padding: '0.85rem 1.25rem',
           border: '1px solid #d4af37',
           boxShadow: '0 0 15px rgba(212, 175, 55, 0.3)',
           zIndex: 9999,
-          fontFamily: "'Inter', sans-serif",
+          fontFamily: "var(--font-montserrat), sans-serif",
+          fontSize: '0.85rem',
+          borderRadius: '4px',
           animation: 'fade-in 0.3s ease-out'
         }}>
           {toastMessage}

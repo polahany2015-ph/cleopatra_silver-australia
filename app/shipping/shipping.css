@@ -12,3 +12,8 @@
 .shipping-table th { font-family: var(--font-cinzel), serif; color: var(--color-gold); font-weight: 400; letter-spacing: 0.08em; background: rgba(10,31,68,0.4); }
 .shipping-table td { color: var(--color-sand); opacity: 0.85; }
 .shipping-table tr:hover td { background: rgba(212,175,55,0.04); }
+@media (max-width: 768px) {
+  .shipping-page { padding: 2.5rem 1rem 4rem; }
+  .shipping-header { margin-bottom: 2.5rem; }
+  .shipping-table th, .shipping-table td { padding: 0.65rem 0.6rem; font-size: 0.82rem; }
+}

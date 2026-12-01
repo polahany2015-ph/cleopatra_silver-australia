@@ -16,7 +16,7 @@ export default function CheckoutSuccessPage() {
   return (
     <div className="main-container fade-in" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', textAlign: 'center', gap: '2rem', padding: '4rem 1rem' }}>
       <CheckCircle size={80} color="var(--color-gold)" className="slide-up" />
-      <h1 className="slide-up" style={{ fontSize: '3.5rem', margin: 0, textShadow: 'var(--glow-gold)' }}>Royal Order Confirmed</h1>
+      <h1 className="slide-up" style={{ fontSize: 'clamp(2rem, 6vw, 3.5rem)', margin: 0, textShadow: 'var(--glow-gold)' }}>Royal Order Confirmed</h1>
       
       {lastOrder && (
         <div className="slide-up" style={{ background: 'rgba(212, 175, 55, 0.05)', border: '1px solid rgba(212, 175, 55, 0.2)', padding: '2rem', borderRadius: '8px', width: '100%', maxWidth: '500px', textAlign: 'left', marginTop: '1rem' }}>
@@ -31,7 +31,7 @@ export default function CheckoutSuccessPage() {
           <div style={{ marginTop: '1.5rem' }}>
             <strong>Items:</strong>
             <ul style={{ listStyleType: 'none', padding: 0, marginTop: '0.5rem' }}>
-              {lastOrder.items.map((item: any, index: number) => (
+              {lastOrder.items.map((item: { name: string; quantity: number }, index: number) => (
                 <li key={index} style={{ padding: '0.5rem 0', borderBottom: '1px dotted rgba(212, 175, 55, 0.2)' }}>
                   {item.quantity}x {item.name}
                 </li>

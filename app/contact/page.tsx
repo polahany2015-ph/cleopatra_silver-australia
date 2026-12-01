@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import ContactForm from "./ContactForm";
 import "./contact.css";
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export default function ContactPage() {
         <img src="/deco-wings.png" alt="" className="contact-wings" />
         <h1>CONTACT THE COURT</h1>
         <div className="title-decorator" />
-        <p>We'd love to hear from you, your majesty</p>
+        <p>We&apos;d love to hear from you, your majesty</p>
       </div>
 
       <div className="contact-layout">
@@ -39,19 +40,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <form className="contact-form slide-up glass-panel" style={{ animationDelay: "0.15s" }}>
-          <h2>Send a Message</h2>
-          <div className="form-row">
-            <input type="text" placeholder="First Name" required />
-            <input type="text" placeholder="Last Name" required />
-          </div>
-          <input type="email" placeholder="Email Address" required />
-          <input type="text" placeholder="Subject" required />
-          <textarea placeholder="Your message..." rows={5} required />
-          <button type="submit" className="btn-gold">
-            Send Message
-          </button>
-        </form>
+        <ContactForm />
       </div>
     </div>
   );

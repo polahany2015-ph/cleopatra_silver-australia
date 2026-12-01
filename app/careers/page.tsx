@@ -20,14 +20,14 @@ export default function CareersPage() {
 
       <div className="careers-content slide-up glass-panel">
         <span className="coming-soon-badge">Coming Soon</span>
-        <h2>We're Growing</h2>
+        <h2>We&apos;re Growing</h2>
         <p>
           CLEOPATRA is an ambitious brand with a vision to become the leading
           luxury Egyptian silver brand in Australia. We look for passionate,
           creative people who believe in the power of great design.
         </p>
         <p>
-          We don't have open positions listed yet — but we'd love to hear from
+          We don&apos;t have open positions listed yet — but we&apos;d love to hear from
           extraordinary people. Send your CV to{" "}
           <a href="mailto:cleopatra.silveraustralia@gmail.com">cleopatra.silveraustralia@gmail.com</a>.
         </p>

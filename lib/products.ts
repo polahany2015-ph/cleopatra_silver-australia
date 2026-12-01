@@ -103,7 +103,7 @@ export const ALL_PRODUCTS: Product[] = [
     secondaryImage: "/assets/secondary-kings-of-egypt.jpg",
     description:
       "This exquisite silver pendant captures the essence of Egyptian royalty. Featuring a classic cartouche design with royal figures, it represents the power and legacy of the Pharaohs.",
-    category: "Jewellery",
+    category: "Collectibles",
     rating: 5.0,
     reviews: 28,
     benefits: [
@@ -123,7 +123,7 @@ export const ALL_PRODUCTS: Product[] = [
     secondaryImage: "/assets/ankh-cartouche-pendant.jpg",
     description:
       "The Ankh, symbol of life, beautifully encased in a traditional Egyptian cartouche. Handcrafted from premium silver with gold-toned accents for a truly luxurious look.",
-    category: "Jewellery",
+    category: "Gift Sets",
     rating: 4.9,
     reviews: 56,
     benefits: [
@@ -143,7 +143,7 @@ export const ALL_PRODUCTS: Product[] = [
     secondaryImage: "/assets/tutankhamun-pendant.jpg",
     description:
       "A stunning silver recreation of the world-famous death mask of Tutankhamun. This pendant is a masterpiece of craftsmanship, capturing every detail of the boy king's iconic features.",
-    category: "Jewellery",
+    category: "Collectibles",
     rating: 5.0,
     reviews: 84,
     benefits: [
@@ -163,7 +163,7 @@ export const ALL_PRODUCTS: Product[] = [
     secondaryImage: "/assets/thoth-pendant.jpg",
     description:
       "A unique depiction of Thoth in humanoid form, holding the symbols of knowledge. This large-format silver pendant is a statement piece for those who appreciate ancient Egyptian mysticism.",
-    category: "Jewellery",
+    category: "Collectibles",
     rating: 4.8,
     reviews: 31,
     benefits: [
@@ -183,7 +183,7 @@ export const ALL_PRODUCTS: Product[] = [
     secondaryImage: "/assets/pharaoh-king-pendant.jpg",
     description:
       "A stunning silver cartouche featuring the side profile of a Pharaoh King in raised gold relief. A symbol of leadership and divine authority from the ancient world.",
-    category: "Jewellery",
+    category: "Collectibles",
     rating: 5.0,
     reviews: 18,
     benefits: [
@@ -203,7 +203,7 @@ export const ALL_PRODUCTS: Product[] = [
     secondaryImage: "/assets/golden-scarab-ankh.jpg",
     description:
       "A powerful combination of the Ankh and the Scarab. This pendant features a solid gold-toned scarab beetle set within a silver Ankh frame, representing life and transformation.",
-    category: "Jewellery",
+    category: "Gift Sets",
     rating: 4.9,
     reviews: 24,
     benefits: [
@@ -243,7 +243,7 @@ export const ALL_PRODUCTS: Product[] = [
     secondaryImage: "/assets/pharaonic-cat-pendant.jpg",
     description:
       "Inspired by the goddess Bastet, this silver cat pendant features a graceful seated pose with gold accents on its hindquarters. A symbol of protection, home, and fertility.",
-    category: "Jewellery",
+    category: "Collectibles",
     rating: 4.7,
     reviews: 39,
     benefits: [
@@ -263,7 +263,7 @@ export const ALL_PRODUCTS: Product[] = [
     secondaryImage: "/assets/bell-of-lotus.jpg",
     description:
       "A unique lotus flower designed as a bell-shaped pendant. Hand-crafted silver petals descend from a gold-toned crown, symbolizing the daily rebirth of the sun.",
-    category: "Jewellery",
+    category: "Gift Sets",
     rating: 4.8,
     reviews: 21,
     benefits: [
@@ -283,7 +283,7 @@ export const ALL_PRODUCTS: Product[] = [
     secondaryImage: "/assets/secondary-pyramids.jpg",
     description:
       "A magnificent tribute to the ancient wonders of Egypt. This sterling silver pendant features a detailed, textured design of the Great Pyramids, symbolizing eternity, strength, and monumental achievement.",
-    category: "Jewellery",
+    category: "Collectibles",
     rating: 4.9,
     reviews: 42,
     benefits: [
@@ -303,7 +303,7 @@ export const ALL_PRODUCTS: Product[] = [
     secondaryImage: "/assets/secondary-last-pharaoh.jpg",
     description:
       "A stunning silver tribute to the last of the great Pharaohs. This intricately designed pendant showcases the enduring legacy of ancient Egyptian royalty, perfect for those who carry the spirit of leadership.",
-    category: "Jewellery",
+    category: "Collectibles",
     rating: 5.0,
     reviews: 34,
     benefits: [

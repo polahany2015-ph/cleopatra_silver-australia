@@ -8,3 +8,7 @@
 .careers-content h2 { font-size: 1.75rem; letter-spacing: 0.1em; margin-bottom: 1.25rem; }
 .careers-content p { color: var(--color-sand); opacity: 0.8; line-height: 1.8; font-size: 0.97rem; margin-bottom: 1rem; }
 .careers-content a { color: var(--color-gold); text-decoration: none; }
+@media (max-width: 768px) {
+  .careers-page { padding: 2.5rem 1rem 4rem; }
+  .careers-content { padding: 1.75rem 1.25rem; }
+}

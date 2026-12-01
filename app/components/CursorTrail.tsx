@@ -7,33 +7,28 @@ export default function CursorTrail() {
   const [trail, setTrail] = useState<{ x: number; y: number; id: number }[]>([]);
 
   useEffect(() => {
-    let animationFrameId: number;
+    if (typeof window === "undefined") return;
+    // Skip cursor trail on touch-only mobile/tablet devices to save battery & CPU
+    if (!window.matchMedia("(pointer: fine)").matches) return;
 
     const onMouseMove = (e: MouseEvent) => {
       const newDot = { x: e.clientX, y: e.clientY, id: Date.now() + Math.random() };
-      setTrail((prev) => [...prev, newDot].slice(-12)); 
+      setTrail((prev) => [...prev, newDot].slice(-12));
     };
 
     window.addEventListener("mousemove", onMouseMove);
-    
-    let lastTime = Date.now();
-    const cleanTrail = () => {
-      const now = Date.now();
-      if (now - lastTime > 40) {
-        setTrail((prev) => (prev.length > 0 ? prev.slice(1) : prev));
-        lastTime = now;
-      }
-      animationFrameId = requestAnimationFrame(cleanTrail);
-    };
-    animationFrameId = requestAnimationFrame(cleanTrail);
+
+    const intervalId = window.setInterval(() => {
+      setTrail((prev) => (prev.length > 0 ? prev.slice(1) : prev));
+    }, 45);
 
     return () => {
       window.removeEventListener("mousemove", onMouseMove);
-      cancelAnimationFrame(animationFrameId);
+      window.clearInterval(intervalId);
     };
   }, []);
 
-  if (typeof window === "undefined") return null;
+  if (trail.length === 0) return null;
 
   return (
     <>

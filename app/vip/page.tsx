@@ -84,7 +84,7 @@ export default function VipPage() {
       <section className="vip-benefits-section main-container">
         {/* Join the Royal Court - Handwritten style */}
         <div className="w-full text-center mb-12 slide-up" style={{ animationDelay: '0.2s', marginTop: '-2rem' }}>
-          <p className="m-0 text-center px-4" style={{ fontFamily: 'var(--font-vibes), cursive', color: 'var(--color-sand)', fontSize: '2.8rem', lineHeight: 1.3 }}>
+          <p className="m-0 text-center px-4" style={{ fontFamily: 'var(--font-vibes), cursive', color: 'var(--color-sand)', fontSize: 'clamp(1.85rem, 6vw, 2.8rem)', lineHeight: 1.3 }}>
             Join the Royal Court. Unlock Legendary Rewards.
           </p>
         </div>
@@ -152,7 +152,7 @@ export default function VipPage() {
               <Crown size={60} color="var(--color-gold)" />
               <h2>Welcome to the Royal Court!</h2>
               <p>
-                You're now on the VIP waitlist. We'll send your welcome gift to{" "}
+                You&apos;re now on the VIP waitlist. We&apos;ll send your welcome gift to{" "}
                 <strong>{email}</strong> shortly.
               </p>
               <Link href="/shop" className="btn-gold">

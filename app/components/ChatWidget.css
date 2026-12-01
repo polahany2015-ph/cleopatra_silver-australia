@@ -146,7 +146,15 @@
 }
 
 @media (max-width: 768px) {
+  .chat-widget-container {
+    bottom: 1rem;
+    right: 1rem;
+  }
+  .chat-toggle-btn {
+    width: 52px;
+    height: 52px;
+  }
   .chat-panel {
-    width: 280px;
+    width: min(300px, calc(100vw - 2rem));
   }
 }

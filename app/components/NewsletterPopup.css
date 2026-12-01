@@ -144,3 +144,20 @@
   color: #888;
   margin-top: 1.5rem;
 }
+
+@media (max-width: 768px) {
+  .newsletter-content {
+    padding: 2.25rem 1.25rem;
+  }
+  .newsletter-title {
+    font-size: 2.4rem;
+  }
+  .newsletter-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  .newsletter-desc {
+    font-size: 0.88rem;
+    margin-bottom: 1.5rem;
+  }
+}

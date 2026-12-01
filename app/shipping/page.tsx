@@ -28,37 +28,39 @@ export default function ShippingPage() {
         </section>
         <section className="shipping-section slide-up">
           <h2>✦ Delivery Times</h2>
-          <table className="shipping-table">
-            <thead>
-              <tr>
-                <th>Shipping Method</th>
-                <th>Estimated Time</th>
-                <th>Cost</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Standard (Insured)</td>
-                <td>5–10 Business Days</td>
-                <td>Free</td>
-              </tr>
-              <tr>
-                <td>Express</td>
-                <td>3–5 Business Days</td>
-                <td>$9.95</td>
-              </tr>
-              <tr>
-                <td>Same-Day (Sydney CBD)</td>
-                <td>Same Day (order before 11am)</td>
-                <td>$29.95</td>
-              </tr>
-            </tbody>
-          </table>
+          <div style={{ overflowX: "auto" }}>
+            <table className="shipping-table">
+              <thead>
+                <tr>
+                  <th>Shipping Method</th>
+                  <th>Estimated Time</th>
+                  <th>Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Standard (Insured)</td>
+                  <td>5–10 Business Days</td>
+                  <td>Free</td>
+                </tr>
+                <tr>
+                  <td>Express</td>
+                  <td>3–5 Business Days</td>
+                  <td>$9.95</td>
+                </tr>
+                <tr>
+                  <td>Same-Day (Sydney CBD)</td>
+                  <td>Same Day (order before 11am)</td>
+                  <td>$29.95</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
         <section className="shipping-section slide-up">
           <h2>✦ 30-Day Returns</h2>
           <p>
-            We want you to love your purchase. If for any reason you're not
+            We want you to love your purchase. If for any reason you&apos;re not
             completely satisfied, return your unworn item in original packaging
             within 30 days of receipt for a full refund or exchange.
           </p>

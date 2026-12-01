@@ -43,6 +43,23 @@ export default function CheckoutPage() {
     }
   };
 
+  if (cart.length === 0) {
+    return (
+      <div className="checkout-container main-container fade-in" style={{ textAlign: "center", padding: "6rem 1rem", minHeight: "60vh" }}>
+        <div className="checkout-header-wrapper">
+          <h1 className="checkout-title">YOUR ROYAL CART IS EMPTY</h1>
+          <div className="title-decorator"></div>
+        </div>
+        <p style={{ color: "var(--color-sand)", opacity: 0.8, maxWidth: "500px", margin: "0 auto 2.5rem", fontSize: "1.1rem" }}>
+          Please select your royal silver treasures from our collection before proceeding to checkout.
+        </p>
+        <button onClick={() => router.push("/shop")} className="btn-gold">
+          Explore Collection
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="checkout-container main-container fade-in">
       <div className="checkout-header-wrapper">
@@ -145,7 +162,7 @@ export default function CheckoutPage() {
                 <span className="payment-tab-icon">
                   <svg viewBox="0 0 36 15" width="28" height="12" fill="currentColor">
                     <path d="M4.3 9.4c0-.9.4-1.6 1.1-2.1-.8-.8-1.9-1.2-2.9-1.2-1.1 0-2.2.5-2.8.5-.6 0-1.5-.4-2.4-.4-1.2 0-2.2.7-2.8 1.8-1.2 2.1-.3 5.3.9 6.9.6.8 1.2 1.7 2.1 1.6.8 0 1.2-.5 2.2-.5 1 0 1.3.5 2.2.5.9 0 1.5-.8 2-1.6.7-.9.9-1.9.9-1.9-.1 0-1.9-.7-1.9-2.9zM2.8 5.6c.5-.6.8-1.4.7-2.2-.7.1-1.6.5-2.1 1.1-.4.5-.8 1.3-.7 2.1.8 0 1.6-.4 2.1-1z" transform="scale(0.8) translate(5, 1)"/>
-                    <text x="12" y="12" font-family="-apple-system, sans-serif" font-weight="700" font-size="12">Pay</text>
+                    <text x="12" y="12" fontFamily="-apple-system, sans-serif" fontWeight="700" fontSize="12">Pay</text>
                   </svg>
                 </span>
                 <span>Express</span>
@@ -229,10 +246,11 @@ export default function CheckoutPage() {
                 <button 
                   type="button" 
                   className="paypal-sim-btn" 
-                  onClick={() => window.open("https://www.paypal.com/", "_blank")}
+                  disabled={isProcessing}
+                  onClick={() => handleOrderSubmission("PayPal")}
                 >
                   {isProcessing ? (
-                    "CONNECTING TO PAYPAL..."
+                    "PROCESSING PAYPAL..."
                   ) : (
                     <>
                       <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style={{ verticalAlign: 'middle', marginRight: '6px' }}>
@@ -261,10 +279,11 @@ export default function CheckoutPage() {
                 <button 
                   type="button" 
                   className="afterpay-sim-btn" 
-                  onClick={() => window.open("https://www.afterpay.com/", "_blank")}
+                  disabled={isProcessing}
+                  onClick={() => handleOrderSubmission("Afterpay")}
                 >
                   {isProcessing ? (
-                    "INITIALISING AFTERPAY..."
+                    "PROCESSING AFTERPAY..."
                   ) : (
                     <>
                       <span>Pay with </span>
@@ -292,10 +311,11 @@ export default function CheckoutPage() {
                 <button 
                   type="button" 
                   className="zip-sim-btn" 
-                  onClick={() => window.open("https://zip.co/", "_blank")}
+                  disabled={isProcessing}
+                  onClick={() => handleOrderSubmission("Zip Pay")}
                 >
                   {isProcessing ? (
-                    "OPENING ZIP SECURE PORTAL..."
+                    "PROCESSING ZIP PAY..."
                   ) : (
                     <>
                       <span>Pay with </span>
@@ -313,21 +333,22 @@ export default function CheckoutPage() {
               <div className="alternative-payment-view">
                 <h3>📱 Express Digital Wallets</h3>
                 <p>
-                  Instant checkout using secure credentials stored in your Apple or Android device's wallet.
+                  Instant checkout using secure credentials stored in your Apple or Android device&apos;s wallet.
                 </p>
                 <div className="express-pay-buttons">
                   <button 
                     type="button" 
                     className="apple-pay-sim-btn" 
-                    onClick={() => window.open("https://www.apple.com/apple-pay/", "_blank")}
+                    disabled={isProcessing}
+                    onClick={() => handleOrderSubmission("Apple Pay")}
                   >
                     {isProcessing ? (
-                      "PROCESSING..."
+                      "PROCESSING APPLE PAY..."
                     ) : (
                       <>
                         <svg viewBox="0 0 36 15" width="28" height="12" fill="currentColor" style={{ verticalAlign: 'middle', marginRight: '4px' }}>
                           <path d="M4.3 9.4c0-.9.4-1.6 1.1-2.1-.8-.8-1.9-1.2-2.9-1.2-1.1 0-2.2.5-2.8.5-.6 0-1.5-.4-2.4-.4-1.2 0-2.2.7-2.8 1.8-1.2 2.1-.3 5.3.9 6.9.6.8 1.2 1.7 2.1 1.6.8 0 1.2-.5 2.2-.5 1 0 1.3.5 2.2.5.9 0 1.5-.8 2-1.6.7-.9.9-1.9.9-1.9-.1 0-1.9-.7-1.9-2.9zM2.8 5.6c.5-.6.8-1.4.7-2.2-.7.1-1.6.5-2.1 1.1-.4.5-.8 1.3-.7 2.1.8 0 1.6-.4 2.1-1z" transform="scale(0.8) translate(5, 1)"/>
-                          <text x="12" y="12" font-family="-apple-system, sans-serif" font-weight="700" font-size="12">Pay</text>
+                          <text x="12" y="12" fontFamily="-apple-system, sans-serif" fontWeight="700" fontSize="12">Pay</text>
                         </svg>
                       </>
                     )}
@@ -335,10 +356,11 @@ export default function CheckoutPage() {
                   <button 
                     type="button" 
                     className="google-pay-sim-btn" 
-                    onClick={() => window.open("https://pay.google.com/", "_blank")}
+                    disabled={isProcessing}
+                    onClick={() => handleOrderSubmission("Google Pay")}
                   >
                     {isProcessing ? (
-                      "PROCESSING..."
+                      "PROCESSING GOOGLE PAY..."
                     ) : (
                       <span style={{ fontFamily: 'Product Sans, Google Sans, sans-serif', fontWeight: 'bold' }}>Google Pay</span>
                     )}

@@ -25,8 +25,8 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: "CLEOPATRA | Luxury Egyptian Royal Beauty",
-  description: "A luxury digital palace inspired by Cleopatra. Shop royal skincare, beauty, and wellness.",
+  title: "CLEOPATRA | Luxury Egyptian Silver Jewelry Australia",
+  description: "Shop premium Pharaonic handcrafted silver jewelry inspired by the heritage, beauty, and symbols of Ancient Egypt, made for Australia.",
 };
 
 export default function RootLayout({

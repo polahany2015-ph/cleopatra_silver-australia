@@ -14,6 +14,47 @@ const REVIEWS = [
 ];
 
 export default function ReviewsPage() {
+  const [reviews, setReviews] = React.useState(REVIEWS);
+  const [showForm, setShowForm] = React.useState(false);
+  const [reviewerName, setReviewerName] = React.useState("");
+  const [reviewRating, setReviewRating] = React.useState(5);
+  const [reviewText, setReviewText] = React.useState("");
+  const [reviewSubmitted, setReviewSubmitted] = React.useState(false);
+
+  const [plumes, setPlumes] = React.useState<{ delay: string; duration: string; startY: string; endY: string; size: string }[]>([]);
+
+  React.useEffect(() => {
+    const generated = [...Array(6)].map(() => ({
+      delay: `${Math.random() * 8}s`,
+      duration: `${15 + Math.random() * 10}s`,
+      startY: `${30 + Math.random() * 50}vh`,
+      endY: `${10 + Math.random() * 60}vh`,
+      size: `${200 + Math.random() * 300}px`,
+    }));
+    setPlumes(generated);
+  }, []);
+
+  const handleAddReview = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!reviewerName.trim() || !reviewText.trim()) return;
+    setReviews((prev) => [
+      {
+        name: reviewerName.trim(),
+        rating: reviewRating,
+        date: "Just now",
+        text: reviewText.trim(),
+        verified: false,
+      },
+      ...prev,
+    ]);
+    setReviewerName("");
+    setReviewRating(5);
+    setReviewText("");
+    setShowForm(false);
+    setReviewSubmitted(true);
+    setTimeout(() => setReviewSubmitted(false), 4000);
+  };
+
   return (
     <div className="reviews-page main-container fade-in">
       {/* Decorative PHARAOH Figure */}
@@ -28,16 +69,16 @@ export default function ReviewsPage() {
 
       {/* Animated Smoke Effect */}
       <div className="smoke-container">
-        {[...Array(6)].map((_, i) => (
+        {plumes.map((plume, i) => (
           <div 
             key={i} 
             className="smoke-plume" 
             style={{ 
-              '--delay': `${Math.random() * 8}s`, 
-              '--duration': `${15 + Math.random() * 10}s`, 
-              '--startY': `${30 + Math.random() * 50}vh`, 
-              '--endY': `${10 + Math.random() * 60}vh`, 
-              '--size': `${200 + Math.random() * 300}px`, 
+              '--delay': plume.delay, 
+              '--duration': plume.duration, 
+              '--startY': plume.startY, 
+              '--endY': plume.endY, 
+              '--size': plume.size, 
             } as React.CSSProperties}
           ></div>
         ))}
@@ -60,12 +101,54 @@ export default function ReviewsPage() {
             </div>
           </div>
           <p className="gr-text">Based on 200+ Reviews</p>
-          <button className="gr-leave-btn">Leave a Review</button>
+          <button type="button" className="gr-leave-btn" onClick={() => setShowForm((v) => !v)}>
+            {showForm ? "Cancel" : "Leave a Review"}
+          </button>
+          {reviewSubmitted && (
+            <p style={{ color: "var(--color-gold)", fontSize: "0.85rem", marginTop: "0.9rem" }}>
+              Thank you! Your royal review has been posted.
+            </p>
+          )}
         </div>
+
+        {showForm && (
+          <form className="review-form-box glass-panel slide-up" onSubmit={handleAddReview}>
+            <h3>Share Your Experience</h3>
+            <input
+              type="text"
+              placeholder="Your Name (e.g. Sarah J.)"
+              value={reviewerName}
+              onChange={(e) => setReviewerName(e.target.value)}
+              required
+            />
+            <div className="review-rating-picker">
+              <span>Rating:</span>
+              {[1, 2, 3, 4, 5].map((star) => (
+                <button
+                  key={star}
+                  type="button"
+                  onClick={() => setReviewRating(star)}
+                  aria-label={`Rate ${star} stars`}
+                  style={{ background: "none", border: "none", padding: "4px", cursor: "pointer" }}
+                >
+                  <Star size={20} fill={star <= reviewRating ? "#fbbc05" : "none"} color="#fbbc05" />
+                </button>
+              ))}
+            </div>
+            <textarea
+              placeholder="Tell us about your Cleopatra silver piece..."
+              rows={3}
+              value={reviewText}
+              onChange={(e) => setReviewText(e.target.value)}
+              required
+            />
+            <button type="submit" className="btn-gold">Submit Review</button>
+          </form>
+        )}
       </div>
 
       <div className="reviews-grid">
-        {REVIEWS.map((r, i) => (
+        {reviews.map((r, i) => (
           <div className="review-card slide-up" key={i} style={{ animationDelay: `${i * 0.1}s` }}>
             <div className="rc-header">
               <div className="rc-user">
@@ -85,7 +168,7 @@ export default function ReviewsPage() {
                ))}
                {r.verified && <span className="rc-verified"><CheckCircle size={12} /> Verified</span>}
             </div>
-            <p className="rc-text">"{r.text}"</p>
+            <p className="rc-text">&ldquo;{r.text}&rdquo;</p>
           </div>
         ))}
       </div>

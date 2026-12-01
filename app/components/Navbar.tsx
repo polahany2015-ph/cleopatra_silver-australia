@@ -26,10 +26,18 @@ const Navbar = () => {
   return (
     <>
       <nav className={`navbar ${isScrolled ? "scrolled" : ""}`}>
+        <div className="announcement-bar">
+          <span className="announcement-text">
+            ✦ Luxury Egyptian Silver Jewelry In Australia | Free Nationwide Delivery ✦
+          </span>
+        </div>
         <div className="nav-container">
           
           {/* Mobile Menu Toggle */}
           <button 
+            type="button"
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileMenuOpen}
             className="mobile-menu-btn"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
@@ -52,15 +60,15 @@ const Navbar = () => {
           </Link>
 
           {/* Icons */}
-          <div className="nav-icons" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div className="nav-icons">
             <SearchComponent onClick={() => setIsSearchOpen(true)} />
 
-            <Link href="/vip" className="icon-link">
-              <User size={22} />
+            <Link href="/vip" className="icon-link" aria-label="VIP Account">
+              <User size={21} />
               <span className="icon-tooltip">Account</span>
             </Link>
-            <Link href="/cart" className="icon-link cart-icon-wrapper">
-              <ShoppingBag size={22} />
+            <Link href="/cart" className="icon-link cart-icon-wrapper" aria-label="Shopping Cart">
+              <ShoppingBag size={21} />
               {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
               <span className="icon-tooltip">Cart</span>
             </Link>
@@ -125,7 +133,7 @@ const Navbar = () => {
                     </Link>
                   ))
                 ) : (
-                  <p className="search-no-results">No royal treasures found matching "{searchQuery}"</p>
+                  <p className="search-no-results">No royal treasures found matching &ldquo;{searchQuery}&rdquo;</p>
                 )}
               </div>
             ) : (

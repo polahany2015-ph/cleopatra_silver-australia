@@ -75,7 +75,7 @@ export default function StoryPage() {
               </div>
             </div>
           </div>
-          <div className="story-image-block" style={{ zIndex: 2, position: 'relative', transform: 'translateY(-75px)' }}>
+          <div className="story-image-block pharos-image-offset" style={{ zIndex: 2, position: 'relative' }}>
             <img
               src="/assets/pharos_user_extract_clean.png"
               alt="Pharos Lighthouse of Alexandria"
@@ -168,7 +168,7 @@ export default function StoryPage() {
 
       {/* Chapter 4 */}
       <section className="story-chapter main-container">
-        <div className="story-chapter-panorama" style={{ gridTemplateColumns: '1.6fr 1fr' }}>
+        <div className="story-chapter-panorama reverse-cols">
           <div className="panorama-image-wrapper slide-up">
             <img
               src="/assets/cleopatra_last_days_cinematic.png"
@@ -178,7 +178,7 @@ export default function StoryPage() {
           </div>
           <div className="story-text-block slide-up panorama-text">
             <span className="chapter-label">Chapter IV</span>
-            <h2>CLEOPATRA'S LAST DAYS</h2>
+            <h2>CLEOPATRA&apos;S LAST DAYS</h2>
             <p>
               In 30 BC, Egypt was the last independent kingdom of the Hellenistic world. Cleopatra VII, the last Ptolemaic queen, allied with Mark Antony. When Antony was defeated by Octavian at the Battle of Actium, Cleopatra retreated to Alexandria.
             </p>
@@ -234,7 +234,7 @@ export default function StoryPage() {
       <section className="story-cta relative py-32 flex items-center justify-center">
         <div className="relative z-10 text-center px-4 max-w-2xl mx-auto">
           <div className="title-decorator mb-6" />
-          <h2 style={{ color: '#D4AF37', fontSize: '2.8rem', letterSpacing: '0.2em', fontFamily: 'var(--font-cinzel), serif' }}>BEGIN YOUR ROYAL JOURNEY</h2>
+          <h2 style={{ color: '#D4AF37', fontSize: 'clamp(1.6rem, 5vw, 2.8rem)', letterSpacing: '0.15em', fontFamily: 'var(--font-cinzel), serif' }}>BEGIN YOUR ROYAL JOURNEY</h2>
           <div className="title-decorator mt-6 mb-8" />
           <p style={{ color: '#9CA3AF', fontSize: '1.1rem', lineHeight: 1.8, maxWidth: '520px', margin: '0 auto 2.5rem' }}>
             Experience the timeless elegance of handcrafted Egyptian silver, delivered from our workshops to your doorstep.

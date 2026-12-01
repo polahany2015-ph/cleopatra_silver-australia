@@ -11,9 +11,9 @@ const Footer = () => {
           <h2>CLEOPATRA</h2>
           <p>Rule Your Beauty.</p>
           <div className="social-icons">
-            <a href="#" aria-label="Instagram"><Instagram /></a>
-            <a href="#" aria-label="Twitter"><Twitter /></a>
-            <a href="#" aria-label="Facebook"><Facebook /></a>
+            <a href="https://www.instagram.com/cleopatra_silver/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram /></a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook /></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><Twitter /></a>
           </div>
         </div>
 
@@ -25,8 +25,8 @@ const Footer = () => {
           <div className="footer-column">
             <h3>Shop</h3>
             <Link href="/shop">All Jewellery</Link>
-            <Link href="/shop">Silver Collectibles</Link>
-            <Link href="/shop">Luxury Gift Sets</Link>
+            <Link href="/shop?category=Collectibles">Silver Collectibles</Link>
+            <Link href="/shop?category=Gift Sets">Luxury Gift Sets</Link>
           </div>
           <div className="footer-column">
             <h3>Brand</h3>

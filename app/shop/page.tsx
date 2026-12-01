@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams, useRouter } from "next/navigation";
 import { useCart } from "../context/CartContext";
 import { ALL_PRODUCTS, Product } from "../../lib/products";
 import { ShoppingBag, Filter, Star } from "lucide-react";
@@ -9,11 +10,23 @@ import "./shop.css";
 
 const CATEGORIES = ["All", "Jewellery", "Collectibles", "Gift Sets"];
 
-export default function ShopPage() {
+function ShopContent() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const categoryParam = searchParams.get("category");
+  const activeCategory =
+    categoryParam && CATEGORIES.includes(categoryParam) ? categoryParam : "All";
   const { addToCart } = useCart();
-  const [activeCategory, setActiveCategory] = useState("All");
   const [sortBy, setSortBy] = useState("featured");
   const [addedId, setAddedId] = useState<string | null>(null);
+
+  const handleCategoryChange = (cat: string) => {
+    if (cat === "All") {
+      router.replace("/shop", { scroll: false });
+    } else {
+      router.replace(`/shop?category=${encodeURIComponent(cat)}`, { scroll: false });
+    }
+  };
 
   // 1. Filter
   let filtered =
@@ -67,7 +80,7 @@ export default function ShopPage() {
             <button
               key={cat}
               className={`filter-btn ${activeCategory === cat ? "active" : ""}`}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => handleCategoryChange(cat)}
             >
               {cat}
             </button>
@@ -115,7 +128,7 @@ export default function ShopPage() {
               <Link href={`/product/${product.id}`}>
                 <h3 className="shop-card-name">{product.name}</h3>
               </Link>
-              <div className="shop-card-rating" style={{ display: 'flex', alignItems: 'center', gap: '4px', margin: '4px 0', padding: '0 15px' }}>
+              <div className="shop-card-rating" style={{ display: 'flex', alignItems: 'center', gap: '4px', margin: '4px 0' }}>
                 {[...Array(5)].map((_, i) => (
                   <Star
                     key={i}
@@ -162,5 +175,13 @@ export default function ShopPage() {
         <div className="trust-item">✦ Certificate of Authenticity</div>
       </div>
     </div>
+  );
+}
+
+export default function ShopPage() {
+  return (
+    <Suspense fallback={<div className="shop-page main-container fade-in" style={{ minHeight: '60vh', textAlign: 'center', paddingTop: '5rem' }}>Loading Royal Collection...</div>}>
+      <ShopContent />
+    </Suspense>
   );
 }

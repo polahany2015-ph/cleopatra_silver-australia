@@ -36,7 +36,7 @@ const FAQS: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "How do I track my order?",
-      a: "Once your order dispatches from our local Australian fulfillment center, you will receive an email with a tracking tracking link.",
+      a: "Once your order dispatches from our local Australian fulfillment center, you will receive an email with a tracking link.",
     }
   ],
   "Returns & Warranty": [
@@ -94,7 +94,8 @@ export default function FaqPage() {
           <div className="sizing-guide slide-up">
             <h2>Ring Sizing Guide</h2>
             <p>Use the chart below to find your perfect fit. We use standard Australian/UK alphabet sizing.</p>
-            <table className="sizing-table">
+            <div className="sizing-table-wrapper">
+              <table className="sizing-table">
               <thead>
                 <tr>
                   <th>AU/UK Size</th>
@@ -113,7 +114,8 @@ export default function FaqPage() {
                 <tr><td>P</td><td>7 1/2</td><td>17.9</td><td>56.3</td></tr>
                 <tr><td>Q</td><td>8</td><td>18.3</td><td>57.6</td></tr>
               </tbody>
-            </table>
+              </table>
+            </div>
           </div>
         ) : (
           <div className="faq-list">

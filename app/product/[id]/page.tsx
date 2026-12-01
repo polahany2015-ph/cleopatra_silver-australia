@@ -4,14 +4,47 @@ import React, { useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useCart } from "../../context/CartContext";
-import { Star, ShieldCheck, Leaf, Sparkles, ArrowLeft } from "lucide-react";
+import { Star, ShieldCheck, Sparkles, Award, Crown, CheckCircle, Gem, Hammer } from "lucide-react";
 import { getProductById, ALL_PRODUCTS } from "../../../lib/products";
 import "./page.css";
 
 const BENEFIT_ICONS: Record<string, React.ReactNode> = {
-  "Instant Radiance": <Sparkles size={20} />,
-  "100% Vegan": <Leaf size={20} />,
-  "Dermatologist Tested": <ShieldCheck size={20} />,
+  "925 Sterling Silver": <Award size={20} />,
+  "Premium 925 Silver": <Award size={20} />,
+  "Handcrafted in Egypt": <Sparkles size={20} />,
+  "Hand-Crafted in Egypt": <Sparkles size={20} />,
+  "Certificate of Authenticity": <CheckCircle size={20} />,
+  "Adjustable Band": <Gem size={20} />,
+  "Artisan Engraved": <Hammer size={20} />,
+  "12 Scarab Charms": <Crown size={20} />,
+  "Lobster Clasp Closure": <ShieldCheck size={20} />,
+  "22-inch Box Chain": <Gem size={20} />,
+  "Gift-Ready Packaging": <Sparkles size={20} />,
+  "Authentic Cartouche Design": <Crown size={20} />,
+  "Limited Royal Edition": <Crown size={20} />,
+  "Symbol of Life": <Sparkles size={20} />,
+  "Two-Tone Silver/Gold Style": <Gem size={20} />,
+  "Iconic Pharaoh Mask": <Crown size={20} />,
+  "Highly Detailed Relief": <Hammer size={20} />,
+  "Detailed Humanoid Form": <Crown size={20} />,
+  "Large Statement Piece": <Crown size={20} />,
+  "Gold-Plated Relief": <Gem size={20} />,
+  "Hand-Chased Border": <Hammer size={20} />,
+  "Scarab and Ankh Combined": <Crown size={20} />,
+  "High-Contrast Two-Tone": <Gem size={20} />,
+  "Authentic Egyptian Symbolism": <Crown size={20} />,
+  "Iconic Nefertiti Bust": <Crown size={20} />,
+  "Gold-Plated Crown": <Crown size={20} />,
+  "Exquisite Detail": <Sparkles size={20} />,
+  "Inspired by Bastet": <Crown size={20} />,
+  "Elegant Seated Form": <Sparkles size={20} />,
+  "Sterling Silver with Gold": <Gem size={20} />,
+  "Unique Bell Design": <Sparkles size={20} />,
+  "Sacred Lotus Petals": <Sparkles size={20} />,
+  "Iconic Pyramids Design": <Crown size={20} />,
+  "Detailed Texture": <Hammer size={20} />,
+  "Exclusive Royal Design": <Crown size={20} />,
+  "Detailed Relief": <Hammer size={20} />,
 };
 
 export default function ProductPage() {
@@ -172,7 +205,7 @@ export default function ProductPage() {
       {/* You May Also Like Section */}
       <div className="suggested-products fade-in" style={{ marginTop: '5rem', borderTop: '1px solid rgba(212, 175, 55, 0.2)', paddingTop: '3rem' }}>
         <h2 style={{ fontFamily: 'var(--font-cinzel), serif', fontSize: '1.8rem', textAlign: 'center', marginBottom: '2rem', color: 'var(--color-gold)' }}>YOU MAY ALSO LIKE</h2>
-        <div style={{ display: 'flex', gap: '2rem', overflowX: 'auto', paddingBottom: '1rem', justifyContent: 'center' }}>
+        <div className="suggested-products-slider">
           {ALL_PRODUCTS.filter(p => p.id !== product.id).slice(0, 3).map(p => (
             <Link href={`/product/${p.id}`} key={p.id} style={{ textDecoration: 'none', minWidth: '220px', maxWidth: '280px', display: 'flex', flexDirection: 'column' }}>
               <div style={{ backgroundColor: 'var(--color-black)', borderRadius: '8px', overflow: 'hidden', border: '1px solid rgba(212, 175, 55, 0.1)', flex: 1, display: 'flex', flexDirection: 'column' }}>

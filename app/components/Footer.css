@@ -195,6 +195,10 @@
     gap: 1.5rem;
     align-items: center;
   }
+  .footer-column {
+    align-items: center;
+    text-align: center;
+  }
   .cartouches-row {
     padding: 0 1rem 1rem 1rem;
     flex-wrap: wrap;

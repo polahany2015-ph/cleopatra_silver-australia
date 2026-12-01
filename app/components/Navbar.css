@@ -20,6 +20,49 @@
   padding: 0.5rem 2rem;
 }
 
+/* TOP LUXURY ANNOUNCEMENT BAR */
+.announcement-bar {
+  width: 100%;
+  margin-top: -1rem;
+  margin-bottom: 1rem;
+  background: #000000;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  padding: 0.6rem 1rem;
+  text-align: center;
+  z-index: 1001;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.announcement-text {
+  color: #d4af37;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.35);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navbar.scrolled .announcement-bar {
+  height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: -0.5rem;
+  margin-bottom: 0;
+  opacity: 0;
+  border-bottom-color: transparent;
+  pointer-events: none;
+}
+
 .nav-bottom-brand {
   width: 100%;
   display: flex;
@@ -105,20 +148,25 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 1002;
 }
 
 .nav-links {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
+  align-items: center;
 }
 
 .nav-links a {
   color: var(--color-sand);
   text-decoration: none;
   font-family: var(--font-montserrat), sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  white-space: nowrap;
   transition: color 0.3s ease, border-bottom 0.3s ease;
   padding-bottom: 4px;
   border-bottom: 1px solid transparent;
@@ -132,7 +180,88 @@
 .nav-icons {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* Search Trigger & Glowing Desktop Pill */
+.nav-search-trigger {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-sand);
+}
+
+.nav-search-compact {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(10, 10, 10, 0.85);
+  color: var(--color-sand);
+  transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-search-trigger:hover .nav-search-compact {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+}
+
+.nav-search-desktop-box {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-search-poda {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 155px;
+  height: 32px;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.55), rgba(192, 192, 192, 0.25), rgba(212, 175, 55, 0.4));
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.15);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.nav-search-trigger:hover .nav-search-poda {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+.nav-search-main {
+  width: 100%;
+  height: 100%;
+  background: #050505;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+}
+
+.nav-search-icon-inner {
+  color: #b6a9b7;
+  display: flex;
+  align-items: center;
+}
+
+.nav-search-placeholder {
+  color: rgba(232, 220, 195, 0.65);
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
 }
 
 .icon-link {
@@ -177,27 +306,54 @@
   border: none;
   color: var(--color-sand);
   cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
+  .nav-links {
+    gap: 1rem;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+  }
+  .small-logo-text {
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 1024px) {
   .hide-on-desktop {
     display: flex !important;
   }
   .nav-bottom-brand {
     display: none !important;
   }
+  .nav-search-desktop-box {
+    display: none;
+  }
+  .nav-search-compact {
+    display: inline-flex;
+  }
   .nav-links {
-    position: fixed;
-    top: 80px;
+    position: absolute;
+    top: 100%;
     left: 0;
     width: 100%;
-    background: rgba(0, 0, 0, 0.95);
+    background: rgba(5, 5, 5, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
     flex-direction: column;
     align-items: center;
-    padding: 2rem 0;
+    padding: 2rem 1rem;
     gap: 1.5rem;
-    transform: translateY(-100%);
+    transform: translateY(-16px);
     opacity: 0;
+    visibility: hidden;
     transition: all 0.3s ease;
     z-index: 999;
     pointer-events: none;
@@ -206,11 +362,85 @@
   .nav-links.active {
     transform: translateY(0);
     opacity: 1;
+    visibility: visible;
     pointer-events: all;
   }
 
+  .nav-links a {
+    font-size: 1rem;
+    padding: 0.35rem 1rem;
+  }
+
   .mobile-menu-btn {
-    display: block;
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.65rem 0.75rem;
+  }
+  .navbar.scrolled {
+    padding: 0.45rem 0.75rem;
+  }
+  .announcement-bar {
+    width: calc(100% + 1.5rem);
+    margin-top: -0.65rem;
+    margin-bottom: 0.55rem;
+    padding: 0.45rem 0.5rem;
+  }
+  .navbar.scrolled .announcement-bar {
+    margin-top: -0.45rem;
+  }
+  .announcement-text {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .small-logo-img {
+    height: 36px;
+  }
+  .small-logo-text {
+    font-size: 1.15rem;
+    margin-left: 0.45rem;
+    letter-spacing: 0.08em;
+  }
+  .nav-icons {
+    gap: 0.75rem;
+  }
+  .icon-tooltip {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-container {
+    gap: 0.35rem;
+  }
+  .small-logo-img {
+    height: 26px;
+  }
+  .small-logo-text {
+    font-size: 0.88rem;
+    margin-left: 0.25rem;
+    letter-spacing: 0.04em;
+  }
+  .announcement-text {
+    font-size: 0.55rem;
+    letter-spacing: 0.03em;
+  }
+  .nav-icons {
+    gap: 0.45rem;
+  }
+  .nav-search-compact {
+    width: 30px;
+    height: 30px;
+  }
+  .mobile-menu-btn {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 4px;
   }
 }
 

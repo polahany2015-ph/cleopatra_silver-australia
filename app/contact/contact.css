@@ -15,4 +15,9 @@
 .contact-form input:focus, .contact-form textarea:focus { border-color: var(--color-gold); }
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(232,220,195,0.35); }
 .contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-@media (max-width: 768px) { .contact-layout { grid-template-columns: 1fr; } .contact-form .form-row { grid-template-columns: 1fr; } }
+@media (max-width: 768px) {
+  .contact-page { padding: 2.5rem 1rem 4rem; }
+  .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .contact-form { padding: 1.5rem 1.25rem; }
+  .contact-form .form-row { grid-template-columns: 1fr; }
+}

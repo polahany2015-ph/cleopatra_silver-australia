@@ -11,11 +11,11 @@ import "./page.css";
 const FEATURED_PRODUCTS = ALL_PRODUCTS.slice(0, 4);
 
 const CATEGORIES = [
-  { name: "Jewellery", tag: "ROYAL CHOICE", icon: "/value-horus.jpg" },
-  { name: "Collectibles", tag: "BEST SELLER", icon: "/value-sphinx.jpg" },
-  { name: "Gift Sets", tag: "GIFT SETS", icon: "/value-ankh.jpg" },
-  { name: "Silver", tag: "NEW ARRIVAL", icon: "/value-scarab.jpg" },
-  { name: "Wellness", tag: "COMING SOON", icon: "/value-eye.jpg" },
+  { name: "Jewellery", tag: "ROYAL CHOICE", icon: "/value-horus.jpg", link: "/shop?category=Jewellery" },
+  { name: "Collectibles", tag: "BEST SELLER", icon: "/value-sphinx.jpg", link: "/shop?category=Collectibles" },
+  { name: "Gift Sets", tag: "GIFT SETS", icon: "/value-ankh.jpg", link: "/shop?category=Gift Sets" },
+  { name: "Silver", tag: "NEW ARRIVAL", icon: "/value-scarab.jpg", link: "/shop?category=Jewellery" },
+  { name: "Wellness", tag: "COMING SOON", icon: "/value-eye.jpg", link: "/shop" },
 ];
 
 const MINI_CATALOG_PRODUCTS = ALL_PRODUCTS.slice(4, 14);
@@ -91,7 +91,7 @@ export default function Home() {
         <div className="categories-grid">
           {CATEGORIES.map((cat, idx) => {
             return (
-              <Link href="/shop" key={idx} className="category-card hover-glow">
+              <Link href={cat.link} key={idx} className="category-card hover-glow">
                 <div className="category-icon-wrapper">
                   <img src={cat.icon} alt={cat.name} className="category-img-icon" />
                 </div>

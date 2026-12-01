@@ -3,10 +3,10 @@ import "../story/story.css"; // Reuse story css for standard static pages
 
 export default function PrivacyPage() {
   return (
-    <div className="story-container main-container fade-in">
-      <div className="story-header" style={{ marginBottom: "3rem" }}>
-        <h1 className="story-title" style={{ fontSize: "2.5rem" }}>PRIVACY POLICY</h1>
-        <div className="title-decorator"></div>
+    <div className="story-container main-container fade-in" style={{ paddingTop: "2.5rem", paddingBottom: "4rem", flexDirection: "column", alignItems: "stretch", gap: "1rem" }}>
+      <div className="story-header" style={{ marginBottom: "1.5rem", textAlign: "center" }}>
+        <h1 className="story-title" style={{ fontSize: "clamp(1.75rem, 5vw, 2.5rem)" }}>PRIVACY POLICY</h1>
+        <div className="title-decorator" style={{ margin: "0.75rem auto 0" }}></div>
       </div>
       
       <div className="story-content" style={{ maxWidth: "800px", margin: "0 auto", color: "var(--color-sand)" }}>

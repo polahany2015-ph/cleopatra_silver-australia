@@ -4,6 +4,7 @@ import React from "react";
 
 // Declare spline-viewer as a valid custom element for TypeScript
 declare module "react" {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace JSX {
     interface IntrinsicElements {
       "spline-viewer": React.DetailedHTMLProps<
