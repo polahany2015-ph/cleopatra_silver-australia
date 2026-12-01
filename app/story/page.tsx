@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
-import { Globe, ShieldCheck, Heart, Truck } from "lucide-react";
+import { Globe, ShieldCheck, Heart, Truck, Crown, Sparkles } from "lucide-react";
 import "./story.css";
 
 export const metadata: Metadata = {
@@ -234,20 +234,18 @@ export default function StoryPage() {
       <section className="story-cta relative py-32 flex items-center justify-center">
         <div className="relative z-10 text-center px-4 max-w-2xl mx-auto">
           <div className="title-decorator mb-6" />
-          <h2 style={{ color: '#D4AF37', fontSize: 'clamp(1.6rem, 5vw, 2.8rem)', letterSpacing: '0.15em', fontFamily: 'var(--font-cinzel), serif' }}>BEGIN YOUR ROYAL JOURNEY</h2>
+          <h2 style={{ color: '#D4AF37', fontSize: 'clamp(1.65rem, 5vw, 2.9rem)', letterSpacing: '0.16em', fontFamily: 'var(--font-royal), var(--font-cinzel), serif', fontWeight: 700, textShadow: '0 0 24px rgba(212, 175, 55, 0.45)' }}>BEGIN YOUR ROYAL JOURNEY</h2>
           <div className="title-decorator mt-6 mb-8" />
-          <p style={{ color: '#9CA3AF', fontSize: '1.1rem', lineHeight: 1.8, maxWidth: '520px', margin: '0 auto 2.5rem' }}>
+          <p style={{ color: '#c4bca8', fontSize: '1.15rem', lineHeight: 1.8, maxWidth: '520px', margin: '0 auto 2.5rem' }}>
             Experience the timeless elegance of handcrafted Egyptian silver, delivered from our workshops to your doorstep.
           </p>
           <Link 
             href="/shop" 
-            className="btn-gold"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '1rem 2.5rem', fontSize: '1rem', letterSpacing: '0.15em' }}
+            className="btn-royal-ornate"
           >
-            Explore the Collection
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
+            <Crown size={19} className="royal-btn-icon" />
+            <span>Explore the Collection</span>
+            <Sparkles size={17} className="royal-btn-sparkle" />
           </Link>
         </div>
       </section>

@@ -32,6 +32,8 @@ export default function Home() {
             #interaction-prompt, 
             [id*="interaction-prompt"],
             .interaction-prompt,
+            #hints,
+            #hint-drag,
             #logo,
             .logo { 
               display: none !important; 
@@ -163,15 +165,15 @@ export default function Home() {
                  <div className="catalog-overlay-blend"></div>
               </div>
             </div>
-            <div style={{ marginTop: '2.5rem', textAlign: 'center', padding: '0 1rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
-              <div style={{ marginBottom: '2rem' }}>
-                <h3 style={{ color: '#d4af37', fontFamily: 'var(--font-cinzel), serif', fontSize: '1.35rem', letterSpacing: '0.15em', marginBottom: '0.8rem', textTransform: 'uppercase' }}>FROM ANCIENT EGYPT TO AUSTRALIA</h3>
-                <p style={{ color: '#E8DCC3', opacity: 0.85, fontSize: '0.95rem', lineHeight: '1.7', letterSpacing: '0.03em' }}>
+            <div style={{ marginTop: '1.25rem', textAlign: 'center', padding: '0 1rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <div>
+                <h3 style={{ color: '#d4af37', fontFamily: 'var(--font-cinzel), serif', fontSize: '1.4rem', letterSpacing: '0.15em', marginBottom: '0.75rem', textTransform: 'uppercase' }}>FROM ANCIENT EGYPT TO AUSTRALIA</h3>
+                <p style={{ color: '#E8DCC3', opacity: 0.9, fontSize: '1.08rem', lineHeight: '1.7', letterSpacing: '0.03em' }}>
                   The finest high-quality silver products from Egypt to Australia,<br/>
                   featuring all the magnificent arts of ancient Egyptian civilization.
                 </p>
               </div>
-              <div className="luxury-double-frame" style={{ position: 'relative', marginTop: 'auto', marginBottom: '1.5rem', alignSelf: 'center', width: '90%' }}>
+              <div className="luxury-double-frame" style={{ position: 'relative', marginBottom: '1rem', alignSelf: 'center', width: '92%' }}>
                 <div className="catalog-image-full-wrapper" style={{ height: 'auto', display: 'flex' }}>
                    <img src="/assets/cleopatra_portrait.jpg" alt="Cleopatra Portrait" style={{ width: '100%', height: 'auto', objectFit: 'cover' }} />
                 </div>

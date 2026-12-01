@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, Montserrat, Great_Vibes } from "next/font/google";
+import { Cinzel, Cinzel_Decorative, Montserrat, Great_Vibes } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "./context/CartContext";
 import Navbar from "./components/Navbar";
@@ -11,6 +11,12 @@ import CursorTrail from "./components/CursorTrail";
 const cinzel = Cinzel({
   subsets: ["latin"],
   variable: "--font-cinzel",
+});
+
+const cinzelDecorative = Cinzel_Decorative({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  variable: "--font-royal",
 });
 
 const montserrat = Montserrat({
@@ -37,7 +43,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${cinzel.variable} ${montserrat.variable} ${greatVibes.variable} antialiased`}
+        className={`${cinzel.variable} ${cinzelDecorative.variable} ${montserrat.variable} ${greatVibes.variable} antialiased`}
       >
         <CartProvider>
           <Navbar />
